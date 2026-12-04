@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIRSTSTEP — первый шаг к опыту</title>
+<style>
+:root{--bg:#f6f7fb;--card:rgba(255,255,255,.82);--tx:#161a2b;--mu:#667;--ac:#5b5bf0;--ac2:#e8e8ff;--bd:#e2e4ef;--ok:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12131c;--card:rgba(28,30,44,.78);--tx:#eceef8;--mu:#9aa0b8;--ac:#8b8bff;--ac2:#2a2c4a;--bd:#2c2f45;--ok:#4ade80;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 2px}h1 span{color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{flex:1;padding:11px 6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:12px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--ac2);color:var(--ac)}.btn:disabled{opacity:.4;cursor:default}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;cursor:pointer}
+.opt.on{border-color:var(--ac);background:var(--ac2)}
+.bar{height:8px;background:var(--ac2);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.mu{color:var(--mu);font-size:14px}.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:99px;padding:2px 10px;font-size:13px;margin-right:4px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.st b{display:block;font-size:26px;color:var(--ac)}
+input,select,textarea{width:100%;padding:11px;margin:5px 0 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.pb{display:grid;grid-template-columns:150px 1fr 42px;gap:8px;align-items:center;font-size:14px}.pb .bar{margin:0}
+:root{--w1:#7fb5ff;--w2:#a78bfa}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--w1:#2b4fd8;--w2:#6d33c9}}
+body{background:linear-gradient(180deg,var(--bg),var(--ac2));min-height:100vh}
+.c{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.w{position:relative;z-index:2}
+.liq{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.goo{position:absolute;inset:0;filter:url(#goo);opacity:.55}
+.gtop{position:absolute;left:-5%;width:110%;top:-44px;height:90px;background:var(--w1);border-radius:50%}
+.dr{position:absolute;top:-60px;border-radius:50%;background:var(--w1);animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(0) scaleY(1)}12%{transform:translateY(40px) scaleY(1.5)}100%{transform:translateY(112vh) scaleY(1.9)}}
+.wv{position:absolute;left:-50%;width:200%;height:200%;top:86%;border-radius:42%;background:var(--w2);opacity:.35;animation:rot 20s linear infinite}
+.wv.b{top:89%;background:var(--w1);opacity:.35;animation-duration:30s;animation-direction:reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+#ld{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(180deg,#0f1b4d,#2a1a6e);color:#fff;transition:opacity .9s,transform .9s}
+#ld.out{opacity:0;transform:scale(1.08);pointer-events:none}
+#ld .btn{background:#fff;color:#2a1a6e;margin-top:14px;opacity:0;pointer-events:none;transition:opacity .5s}#ld .btn.on{opacity:1;pointer-events:auto}
+#gear{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:20;width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:20px;cursor:pointer}
+#sp{position:fixed;top:calc(60px + env(safe-area-inset-top,0px));right:10px;z-index:21;width:min(290px,calc(100vw - 20px));display:none}
+#sp.on{display:block}
+#ld{overflow:hidden}
+#ld>*:not(.ab){position:relative;z-index:1}
+.ab{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.ab.a1{width:60vmax;height:60vmax;left:-20vmax;top:-20vmax;background:#4f46e5}
+.ab.a2{width:55vmax;height:55vmax;right:-20vmax;bottom:-22vmax;background:#06b6d4;animation-duration:18s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.lt2{font-size:clamp(34px,10vw,56px);font-weight:800;letter-spacing:.06em;margin:0}
+.lt2 span{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(24px) scale(.9);animation:li .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.1s + .2s)}
+.lt2 .s2{color:#7dd3fc}
+@keyframes li{to{opacity:1;filter:none;transform:none}}
+.sb2{opacity:0;margin-top:6px;letter-spacing:.2em;font-size:13px;text-transform:uppercase;color:#c7d2fe;animation:li .9s 1.4s forwards}
+.trail{display:flex;align-items:center;gap:14px;margin:40px 0 14px;height:70px}
+.trail i{display:block;width:15px;height:28px;border-radius:50% 50% 46% 46%;background:#fff;opacity:.14;transition:opacity .35s,box-shadow .35s}
+.trail i:nth-child(odd){transform:translateY(-14px) rotate(14deg)}
+.trail i:nth-child(even){transform:translateY(14px) rotate(-14deg)}
+.trail i.on{opacity:1;box-shadow:0 0 16px 4px rgba(125,211,252,.8);animation:stp .5s}
+@keyframes stp{0%{scale:.4}60%{scale:1.35}100%{scale:1}}
+.pc{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.dr,.wv,.ab,.trail i{animation:none}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}.chip{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.av{width:72px;height:72px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700}.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--tx);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:70;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media print{.liq,#ld,#gear,#sp,.tabs,.chips,.noprint,h1,.sub,#toast{display:none!important}body{background:#fff;color:#000}.c{background:#fff;backdrop-filter:none}}
+.w>h1,.w>.sub,#tabs{display:none}img.av{object-fit:cover}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.gr .c{margin:0}
+.btn,.chip,.opt{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s,color .25s,filter .2s}
+.btn{background:linear-gradient(135deg,var(--ac) 0%,#9b6bff 55%,#22d3ee 130%);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:inherit;font-weight:700;letter-spacing:.01em;cursor:pointer;box-shadow:0 8px 20px -8px var(--ac),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px var(--ac),inset 0 1px 0 rgba(255,255,255,.4);filter:saturate(1.15)}
+.btn:active{transform:translateY(0) scale(.95);box-shadow:0 3px 10px -4px var(--ac)}
+.btn.g{background:transparent;color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.btn.g:hover{background:var(--ac2)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;filter:none}
+.btn.g:disabled{box-shadow:inset 0 0 0 1.5px var(--ac)}
+.chip:hover{transform:translateY(-1px);border-color:var(--ac)}.chip:active{transform:scale(.94)}
+.chip.on{background:linear-gradient(135deg,var(--ac),#9b6bff);box-shadow:0 6px 14px -6px var(--ac)}
+.opt{border-radius:16px;border-width:1.5px;padding:14px 44px 14px 16px}.opt:hover{transform:translateX(4px);border-color:var(--ac)}.opt:active{transform:scale(.98)}
+.opt.on{background:linear-gradient(135deg,var(--ac2),transparent);border-color:var(--ac);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.opt.on:after{content:"✓";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ac);font-weight:800}
+@keyframes pop{50%{transform:scale(1.025)}}
+#gear{transition:transform .25s}#gear:hover{transform:rotate(60deg)}#gear:active{transform:scale(.88)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.3;pointer-events:none;transform:scale(0);animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+#app.in>*{animation:pin .5s cubic-bezier(.2,.8,.2,1) both}
+#app.in>:nth-child(2){animation-delay:.05s}#app.in>:nth-child(3){animation-delay:.1s}#app.in>:nth-child(4){animation-delay:.15s}#app.in>:nth-child(n+5){animation-delay:.2s}
+@keyframes pin{from{opacity:0;transform:translateY(16px) scale(.985)}}
+#app.in .bar i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.c{transition:box-shadow .25s,border-color .25s}.c:hover{border-color:var(--ac)}
+.dr,.wv{will-change:transform}body.hid .liq *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#app.in>*,#app.in .bar i,.rip,.opt.on{animation:none}.btn,.chip,.opt{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
+<div class="liq" aria-hidden="true"><div class="goo" id="goo"><div class="gtop"></div></div><div class="wv"></div><div class="wv b"></div></div>
+<div id="ld"><div class="ab a1"></div><div class="ab a2"></div><h1 class="lt2" aria-label="FIRSTSTEP"><span style="--i:0">F</span><span style="--i:1">I</span><span style="--i:2">R</span><span style="--i:3">S</span><span style="--i:4">T</span><span class="s2" style="--i:5">S</span><span class="s2" style="--i:6">T</span><span class="s2" style="--i:7">E</span><span class="s2" style="--i:8">P</span></h1><div class="sb2">Первый шаг к опыту</div><div class="trail" id="tr"></div><div class="pc" id="lp">0%</div><div style="color:#c7d2fe;min-height:24px" id="lt">Загрузка…</div><button class="btn" id="lgo">Войти</button></div>
+<div id="toast" role="status"></div>
+<button id="gear" aria-label="Настройки" title="Настройки">⚙️</button>
+<div id="sp" class="c"><b>Настройки</b><p class="mu" style="margin:8px 0">Звук главного экрана</p><button class="btn g" id="mt" role="switch" style="width:100%"></button><div style="height:8px"></div><p class="mu" style="margin:10px 0">Звуки нажатий отключить нельзя.</p><button class="btn" id="sc" style="width:100%">Закрыть</button></div>
+<div class="w">
+<h1>FIRST<span>STEP</span></h1>
+<p class="sub">Первый шаг к опыту: реальные микро-задачи вместо «требуется опыт 2 года».</p>
+<div class="tabs" id="tabs"></div>
+<div id="app"></div>
+</div>
+<script>
+const P={
+D:{n:'Junior Developer',e:'💻',d:'Вам интересны технологии и решение сложных задач.',w:['Вам интересны технологии и исследования.','Вы любите решать сложные логические задачи.','Вам комфортно работать самостоятельно и сосредоточенно.','У вас есть тяга к созданию сайтов и приложений.']},
+G:{n:'UI/UX Designer',e:'🎨',d:'У вас сильное визуальное мышление и тяга к творчеству.',w:['Вам нравится создавать что-то новое.','Вы цените творческую и свободную среду.','У вас есть навыки в графике или монтаже.','Вам ближе идеи и образы, чем рутина.']},
+M:{n:'Marketing Specialist',e:'📣',d:'Вы умеете придумывать идеи и доносить их до людей.',w:['Вам нравится общаться с людьми.','Вы проявляете творческий подход.','Вам интересны бизнес и реклама.','Вы умеете работать в команде.']},
+A:{n:'Business Analyst',e:'📊',d:'Вы любите находить закономерности и опираться на факты.',w:['Вы любите работать с цифрами и информацией.','Вы решаете задачи через анализ и логику.','Вам важны детали и точность.','Вам интересны бизнес-процессы и исследования.']},
+P:{n:'Project Manager',e:'🧭',d:'Вы организуете людей и доводите дела до результата.',w:['Вам нравится организовывать работу.','Вы часто берёте на себя роль лидера.','Вы привыкли заранее планировать задачи.','Вам интересны управление и командная работа.']},
+H:{n:'HR Specialist',e:'🤝',d:'Вы эмпатичны, общительны и умеете выстраивать отношения.',w:['Вам легко общаться и помогать людям.','Вы умеете объяснять и обучать других.','Вы хорошо чувствуете команду.','Вам интересны люди и развитие персонала.']},
+F:{n:'Financial Analyst',e:'💰',d:'Вам близки точность, расчёты и финансовое мышление.',w:['Вам нравятся цифры и расчёты.','Вы цените стабильность и ясные правила.','Вас интересуют финансы и экономика.','Вы внимательны к деталям.']}};
+const SEC=['Информация о студенте','Свободное время и график','Навыки и способности','Личность и рабочий характер','Карьерные предпочтения'];
+const Q=[
+['На каком курсе ты учишься?','s',[['1 курс',''],['2 курс',''],['3 курс',''],['4 курс',''],['Выпускник',''],['Другое','']]],
+['На каком факультете или специальности ты обучаешься?','s',[['Экономика','A1F1'],['IT','D2'],['Финансы','F2'],['Маркетинг','M2'],['Менеджмент','P2'],['Юриспруденция','H1'],['Дизайн','G2'],['Другое','']]],
+['Какую сферу ты рассматриваешь для будущей работы?','s',[['IT и технологии','D2'],['Бизнес и предпринимательство','P1A1'],['Финансы и экономика','F2'],['Маркетинг и реклама','M2'],['Дизайн и творчество','G2'],['Образование','H1'],['Медицина','H1'],['Пока не определился(-ась)','']]],
+['В каком формате ты предпочитаешь работать?','s',[['Удалённо',''],['В офисе',''],['Гибридно',''],['Без разницы','']]],
+['В какие дни ты свободен(-на) для работы?','m',[['Пн',''],['Вт',''],['Ср',''],['Чт',''],['Пт',''],['Сб',''],['Вс','']]],
+['В какое время тебе удобнее работать?','s',[['Утром (08:00–12:00)',''],['Днём (12:00–17:00)',''],['Вечером (17:00–22:00)',''],['Ночью',''],['График не важен','']]],
+['Сколько часов в день ты готов(-а) уделять работе?','s',[['1–2 часа',''],['3–4 часа',''],['5–6 часов',''],['Более 6 часов','']]],
+['Сколько дней в неделю ты готов(-а) работать?','s',[['1–2 дня',''],['3–4 дня',''],['5 дней',''],['6–7 дней','']]],
+['Что для тебя сейчас наиболее важно?','s',[['Получить первый опыт',''],['Заработать деньги',''],['Получить профессиональные навыки',''],['Найти стажировку',''],['Подготовиться к будущей карьере',''],['Всё перечисленное','']]],
+['Какие навыки у тебя уже есть?','m',[['Microsoft Excel','A1F1'],['PowerPoint','P1M1'],['Word',''],['Программирование','D2'],['Графический дизайн','G2'],['Видеомонтаж','G1M1'],['Социальные сети','M2'],['Копирайтинг','M2'],['Анализ данных','A2'],['Продажи','M1H1'],['Организация мероприятий','P2H1'],['Другое','']]],
+['Как ты оцениваешь свои компьютерные навыки?','s',[['Начальный уровень',''],['Средний уровень','D1'],['Продвинутый уровень','D2']]],
+['Какими языками ты владеешь?','m',[['Английский',''],['Русский',''],['Узбекский',''],['Другие языки','']]],
+['Что у тебя получается лучше всего?','s',[['Работать с цифрами и информацией','A2F1'],['Общаться с людьми','H2M1'],['Создавать что-то новое','G2M1'],['Решать сложные задачи','D2A1'],['Организовывать работу','P2'],['Объяснять и обучать других','H2']]],
+['Есть ли у тебя опыт проектов, конкурсов или волонтёрства?','s',[['Да, участвовал(-а) в нескольких проектах',''],['Да, был опыт волонтёрства',''],['Только университетские проекты',''],['Нет, пока нет опыта','']]],
+['Какой тип работы тебе больше нравится?','s',[['Индивидуальная работа',''],['Работа в команде',''],['Сочетание обоих','']]],
+['Как ты обычно решаешь сложные задачи?','s',[['Анализирую информацию и ищу логику','A2D1F1'],['Обращаюсь за советом','H1P1'],['Пробую разные решения','G1M1D1'],['Сначала составляю подробный план','P2F1']]],
+['Что тебе ближе?','s',[['Точность, цифры и расчёты','F2A1'],['Общение и взаимодействие с людьми','H2M1'],['Творчество и новые идеи','G2M1'],['Технологии и исследования','D2A1'],['Управление и организация','P2']]],
+['Как ты относишься к новым и незнакомым задачам?','s',[['Люблю пробовать новое','G1M1'],['Сначала изучаю информацию','A1D1'],['Предпочитаю знакомые задачи','F1'],['Мне комфортно с наставником','H1']]],
+['Какую роль ты чаще занимаешь в команде?','s',[['Лидер и организатор','P2'],['Аналитик','A2F1'],['Генератор идей','G1M2'],['Исполнитель','D1F1'],['Коммуникатор','H2M1']]],
+['Как ты относишься к дедлайнам?','s',[['Заканчиваю заранее',''],['Обычно успеваю вовремя',''],['Лучше работаю под давлением',''],['Иногда бывают трудности','']]],
+['Какая рабочая среда тебе больше нравится?','s',[['Спокойная и организованная','A1F1'],['Активная и динамичная','M1P1H1'],['Творческая и свободная','G2M1'],['Структурированная, с чёткими задачами','P1F1D1']]],
+['Что для тебя важнее всего в будущей работе?','s',[['Высокая зарплата','F1M1'],['Карьерный рост','P1'],['Стабильность','F1A1'],['Возможность развиваться','D1'],['Интересные задачи','G1D1'],['Гибкий график','']]],
+['Какую задачу ты бы выбрал(-а)?','s',[['Разработать бизнес-стратегию компании','P2A1'],['Создать рекламную кампанию','M2'],['Проанализировать финансовые данные','F2A1'],['Разработать сайт или приложение','D2'],['Создать визуальный дизайн','G2'],['Организовать работу команды','P2H1']]],
+['Готов(-а) ли ты выполнять практические задания ради опыта?','s',[['Да, с удовольствием',''],['Да, если задания оплачиваются',''],['Да, если есть наставник',''],['Пока не уверен(-а)','']]],
+['В какой сфере хотел(-а) бы работать через три года?','s',[['IT и программирование','D2'],['Финансы и банковское дело','F2'],['Маркетинг и PR','M2'],['Бизнес и менеджмент','P2A1'],['Дизайн и творчество','G2'],['Аналитика и исследования','A2'],['HR и управление персоналом','H2'],['Пока не знаю','']]]
+];
+const S={view:'land',am:'in',rr:'student',cand:0,tab:'student',i:0,ans:[],done:false,res:null,started:false,sec:{student:'home',employer:'home',university:'home'},cat:'Все',q:'',open:0};
+const $=s=>document.querySelector(s);
+const TABS=[['university','🎓 Университет'],['student','🧑‍🎓 Студент'],['employer','🏢 Работодатель']];
+function tabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" onclick="S.tab='${k}';draw()">${l}</button>`).join('')}
+function score(){const s={},mx={};Object.keys(P).forEach(k=>{s[k]=0;mx[k]=0});
+Q.forEach((q,i)=>{Object.keys(P).forEach(k=>{const ws=q[2].map(o=>{const m=o[0]&&o[1].match(new RegExp(k+'(\\d)'));return m?+m[1]:0}).sort((a,b)=>b-a);mx[k]+=q[1]==='m'?ws.slice(0,3).reduce((x,y)=>x+y,0):ws[0]});
+const a=S.ans[i];if(a==null)return;(Array.isArray(a)?a:[a]).forEach(j=>{for(const m of q[2][j][1].matchAll(/([A-Z])(\d)/g))s[m[1]]+=+m[2]})});
+return Object.keys(P).map(k=>[k,Math.min(98,Math.round(100*s[k]/(mx[k]*.6||1)))]).sort((a,b)=>b[1]-a[1])}
+function quiz(){
+if(S.done){const r=S.res,top=r[0][0],p=P[top];
+const days=(S.ans[4]||[]).map(j=>Q[4][2][j][0]).join(', ')||'не указано';
+const hrs=(S.ans[6]!=null?Q[6][2][S.ans[6]][0]:'—')+' в день, '+(S.ans[7]!=null?Q[7][2][S.ans[7]][0]:'—')+' в неделю';
+const tasks=DB.pr.filter(t=>r.slice(0,3).some(x=>x[0]===t.p));
+return `<div class="c"><div class="mu">Твой профиль готов · Career Match</div><h2 style="margin:4px 0">${p.e} ${p.n}</h2><div style="font-size:34px;font-weight:700;color:var(--ac)">${r[0][1]}%</div><div class="mu">совпадение с твоими интересами и навыками</div><p>${p.d}</p>
+<b>Почему тебе подходит эта профессия?</b><ul>${p.w.map(x=>`<li>${x}</li>`).join('')}</ul>
+<div class="mu">Свободные дни: ${days}<br>Загрузка: ${hrs}</div></div>
+<div class="c"><b>Топ-3 подходящих профессии</b><br><br>${r.slice(0,3).map(([k,v])=>`<div class="pb"><span>${P[k].e} ${P[k].n}</span><div class="bar"><i style="width:${v}%"></i></div><span>${v}%</span></div>`).join('')}<div class="mu">Остальные: ${r.slice(3).map(([k,v])=>P[k].n+' '+v+'%').join(', ')}</div></div>
+<div class="c"><b>Твои следующие шаги</b><ol><li>Пройти тест по направлению «${p.n}».</li><li>Выполнить первый практический проект.</li><li>Добавить результат в Skill Passport.</li><li>Найти подходящую стажировку.</li></ol></div>
+<div class="c"><b>Микро-задачи под твой профиль и график</b>${tasks.map(taskCard).join('')}</div>
+<button class="btn g" onclick="S.done=false;S.i=0;S.ans=[];S.res=null;S.started=false;draw()">Пройти заново</button>`}
+if(!S.started){return `<div class="c"><h2 style="margin-top:0">Career Profile Test</h2><p>${Q.length} вопросов в 5 разделах: о тебе, свободном времени, навыках, характере и карьерных целях. В конце ты получишь топ-3 профессии с объяснением и реальные микро-задачи.</p><button class="btn" onclick="S.started=true;draw()">Начать тест</button></div>`}
+const q=Q[S.i],a=S.ans[S.i],m=q[1]==='m',pct=Math.round(S.i/Q.length*100);
+const st=S.i<4?0:S.i<9?1:S.i<14?2:S.i<20?3:4;
+const ready=m?(a&&a.length):a!=null;
+return `<div class="c"><div class="row mu"><span>Шаг ${st+1} из 5 · ${SEC[st]}</span><span>${S.i+1}/${Q.length}</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+<h3 style="margin:0 0 6px">${q[0]}</h3>${m?'<div class="mu">Можно выбрать несколько вариантов</div>':''}
+${q[2].map((o,j)=>`<button class="opt ${(m?(a||[]).includes(j):a===j)?'on':''}" onclick="pick(${j})">${o[0]}</button>`).join('')}
+<div class="row" style="margin-top:12px"><button class="btn g" ${S.i?'':'disabled'} onclick="S.i--;draw()">Назад</button>
+<button class="btn" ${ready?'':'disabled'} onclick="next()">${S.i===Q.length-1?'Показать результат':'Продолжить'}</button></div></div>`}
+function pick(j){const m=Q[S.i][1]==='m';if(m){const a=S.ans[S.i]||[];S.ans[S.i]=a.includes(j)?a.filter(x=>x!==j):[...a,j]}else S.ans[S.i]=j;draw()}
+function next(){if(S.i===Q.length-1){S.res=score();S.done=true}else S.i++;draw()}
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS=['IT','Маркетинг','Финансы','Экономика','Дизайн','Менеджмент','Другое'];
+const CP={IT:'D',Дизайн:'G',Маркетинг:'M',Экономика:'A',Менеджмент:'P',Финансы:'F',Другое:'H'};
+const KEY='firststep_v1';
+const mk=(id,c,t,cat,d,sk,days,ty,h)=>({id,c,t,cat,p:CP[cat],d,sk,days,ty,h});
+function seed(){return{prof:{name:'Студент (демо)',uni:'Ташкентский университет',major:'Менеджмент',course:'2 курс',skills:['Excel','Коммуникация']},
+pr:[mk(1,'Студия «Пиксель»','Баннеры для соцсетей (3 шт.)','Дизайн','Подготовьте три баннера для запуска коллекции: единый стиль, размеры под Instagram и Telegram.',['Figma','Canva','Композиция'],5,'Оплачиваемое',4),
+mk(2,'ИТ-компания «Вектор»','Вёрстка лендинга по макету','IT','Сверстайте адаптивную страницу по готовому макету без фреймворков.',['HTML','CSS','Адаптивность'],7,'Учебное',8),
+mk(3,'Кофейня «Зерно»','Контент-план на 2 недели','Маркетинг','Составьте план публикаций для соцсетей кофейни: темы, форматы, время выхода.',['SMM','Копирайтинг'],7,'Неоплачиваемое',5),
+mk(4,'Сеть «Магнит+»','Разбор продаж в Excel','Экономика','Найдите причины падения продаж по выгрузке за квартал и оформите выводы.',['Excel','Анализ данных'],5,'Оплачиваемое',6),
+mk(5,'Стартап «Орбита»','Организация онлайн-встречи','Менеджмент','Спланируйте и проведите онлайн-встречу на 30 человек: повестка, приглашения, итоги.',['Планирование','Коммуникация'],4,'Учебное',4),
+mk(6,'Агентство «Кадры»','Скрининг 20 резюме','Другое','Отберите кандидатов по критериям вакансии и подготовьте короткий отчёт.',['Коммуникация','Внимательность'],3,'Неоплачиваемое',3),
+mk(7,'Бухгалтерия «Баланс»','Финансовая модель для кофейни','Финансы','Постройте модель доходов и расходов на год с тремя сценариями.',['Excel','Финансовый анализ'],6,'Оплачиваемое',6)],
+apps:[{id:1,pid:4,who:'Алия К.',st:'active',work:'otchet.xlsx'},{id:2,pid:3,who:'Тимур Р.',st:'pending'},{id:3,pid:1,who:'Дина С.',st:'done',work:'banners.zip',gr:5,cm:'Отличная работа, всё в срок!',sk:['Figma','Canva','Композиция']}]}}
+let DB=null;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||!DB.pr||!DB.apps||!DB.prof)DB=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Не хватает места в хранилище браузера')}};
+const pr=id=>DB.pr.find(p=>p.id===id),me=()=>DB.apps.filter(a=>a.me),
+conf=()=>[...new Set(me().filter(a=>a.st==='done').flatMap(a=>a.sk||[]))];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)}
+function chips(list,role){return `<div class="chips noprint">${list.map(([k,l])=>`<button class="chip ${S.sec[role]===k?'on':''}" onclick="S.sec.${role}='${k}';S.open=0;S.cand=0;draw()">${l}</button>`).join('')}</div>`}
+const tg=a=>a.map(s=>`<span class="tag">${s}</span>`).join('');
+const taskCard=t=>`<div style="padding:12px 0;border-top:1px solid var(--bd)"><div class="row"><b>${t.t}</b><span class="tag">${t.cat}</span></div><div class="mu">${t.c} · ${t.days} дн. · ${t.ty}</div><div style="margin:6px 0">${tg(t.sk)}</div><button class="btn g" onclick="go(${t.id})">Подробнее</button></div>`;
+function go(id){S.tab='student';S.sec.student='find';S.open=id;draw()}
+function list(){const q=(S.q||'').toLowerCase();return DB.pr.filter(t=>(S.cat==='Все'||t.cat===S.cat)&&(t.t+t.c+t.d+t.sk.join(' ')).toLowerCase().includes(q))}
+function fl(){$('#fl').innerHTML=list().map(taskCard).join('')||'<p class="mu">Ничего не найдено</p>'}
+function apply(id){DB.apps.push({id:Date.now(),pid:id,me:1,who:DB.prof.name,st:'pending'});save();toast('Отклик отправлен работодателю');draw()}
+function addSk(){const v=E($('#ns').value.trim());if(!v){toast('Введите название навыка');return}if(!DB.prof.skills.includes(v))DB.prof.skills.push(v);save();draw()}
+function saveProf(){['name','uni','major','course'].forEach(k=>{const v=$('#p_'+k).value.trim();if(v)DB.prof[k]=E(v)});save();toast('Профиль сохранён');draw()}
+function pdf(){toast('Открывается печать: выберите «Сохранить как PDF»');setTimeout(()=>window.print(),400)}
+function student(){const sec=S.sec.student,m=me(),done=m.filter(a=>a.st==='done'),cs=conf();
+const nav=chips([['home','Главная'],['find','Найти проекты'],['mine','Мои проекты'],['skills','Мои навыки'],['passport','Skill Passport'],['quiz','Тест профессии'],['set','Настройки']],'student');
+if(sec==='quiz')return nav+quiz();
+if(sec==='home'){const act=m.filter(a=>a.st==='active'),pct=Math.min(100,done.length*25+cs.length*5);
+return nav+`<div class="g3" style="margin-bottom:12px"><div class="c st"><b>${done.length}</b><span class="mu">проектов</span></div><div class="c st"><b>${cs.length}</b><span class="mu">навыков подтверждено</span></div><div class="c st"><b>${act.length}</b><span class="mu">в работе</span></div></div>
+<div class="c"><b>Профессиональное развитие</b><div class="bar"><i style="width:${pct}%"></i></div><span class="mu">${pct}% · завершайте проекты и подтверждайте навыки</span>${S.res?`<p>Ваше направление: <b>${P[S.res[0][0]].e} ${P[S.res[0][0]].n}</b></p>`:'<p class="mu">Пройдите «Тест профессии», чтобы узнать подходящее направление.</p>'}</div>
+<div class="c"><b>Текущие задания</b>${act.length?act.map(a=>`<p>${pr(a.pid).t} <span class="mu">· ${pr(a.pid).c}</span></p>`).join(''):'<p class="mu">Нет активных заданий. Откройте «Найти проекты».</p>'}</div>
+<div class="c"><b>Последние достижения</b>${done.length?done.map(a=>`<p>🏆 Завершён проект «${pr(a.pid).t}», оценка ${a.gr}/5</p>`).join(''):'<p class="mu">Достижений пока нет.</p>'}</div>`}
+if(sec==='find'){if(S.open){const t=pr(S.open),a=m.find(a=>a.pid===t.id);
+return nav+`<div class="c"><button class="btn g" onclick="S.open=0;draw()">К списку</button><h2>${t.t}</h2><div class="mu">${t.c} · ${t.cat} · срок ${t.days} дн. · ${t.ty} · около ${t.h} ч</div><p>${t.d}</p><div>${tg(t.sk)}</div><br><button class="btn" ${a?'disabled':''} onclick="apply(${t.id})">${a?'Вы уже откликнулись':'Откликнуться'}</button></div>`}
+return nav+`<div class="c"><input placeholder="Поиск по названию, компании, навыку" value="${E(S.q)}" oninput="S.q=this.value;fl()"><div class="chips">${['Все',...CATS].map(c=>`<button class="chip ${S.cat===c?'on':''}" onclick="S.cat='${c}';draw()">${c}</button>`).join('')}</div><div id="fl">${list().map(taskCard).join('')||'<p class="mu">Ничего не найдено</p>'}</div></div>`}
+if(sec==='mine'){const g=(st,tt,f)=>{const l=m.filter(a=>st.includes(a.st));return `<div class="c"><b>${tt} (${l.length})</b>${l.length?l.map(f).join(''):'<p class="mu">Пусто</p>'}</div>`};
+return nav+g(['pending','rej'],'Ожидают рассмотрения',a=>`<p>${pr(a.pid).t} <span class="tag">${a.st==='rej'?'Отклонено':'На рассмотрении'}</span></p>`)
++g(['active'],'В процессе выполнения',a=>`<div style="padding:10px 0;border-top:1px solid var(--bd)"><b>${pr(a.pid).t}</b><div class="mu">${pr(a.pid).c} · срок ${pr(a.pid).days} дн.</div>${a.work?`<p class="ok">Загружено: ${a.work}. Ожидает проверки работодателя.</p>`:''}<input type="file" id="f${a.id}"><button class="btn" onclick="up(${a.id})">${a.work?'Загрузить заново':'Загрузить работу'}</button></div>`)
++g(['done'],'Завершённые',a=>`<div style="padding:10px 0;border-top:1px solid var(--bd)"><b>${pr(a.pid).t}</b> <span class="tag">Оценка ${a.gr}/5</span><div class="mu">Комментарий: ${a.cm}</div><div>${tg(a.sk)}</div><p class="ok">Завершение подтверждено работодателем</p></div>`)}
+if(sec==='skills'){const all=[...new Set([...DB.prof.skills,...cs])];
+return nav+`<div class="c"><b>Мои навыки</b><div class="mu">Навык становится подтверждённым после проверки работы работодателем.</div>${all.map(s=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span>${s}</span><span class="tag ${cs.includes(s)?'ok':''}">${cs.includes(s)?'✔ Подтверждён':'Заявлен'}</span></div>`).join('')}<div class="row" style="margin-top:12px"><input id="ns" placeholder="Новый навык" style="flex:1;margin:0"><button class="btn" onclick="addSk()">Добавить</button></div></div>`}
+if(sec==='passport'){const p=DB.prof,all=[...new Set([...p.skills,...cs])],ini=p.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+return nav+`<div class="c"><div class="row" style="justify-content:flex-start;gap:16px">${p.photo?`<img class="av" src="${p.photo}" alt="">`:`<div class="av">${ini}</div>`}<div><h2 style="margin:0">${p.name}</h2><div class="mu">${p.uni} · ${p.major} · ${p.course}</div><span class="tag">Skill Passport</span></div></div></div>
+<div class="c"><b>Навыки</b><br><br>${all.map(s=>`<span class="tag ${cs.includes(s)?'ok':''}">${cs.includes(s)?'✔ ':''}${s}</span>`).join('')||'<span class="mu">Нет навыков</span>'}</div>
+<div class="c"><b>Завершённые проекты</b>${done.length?done.map(a=>`<p>📁 ${pr(a.pid).t} · ${pr(a.pid).c} · ${a.gr}/5</p>`).join(''):'<p class="mu">Пока нет завершённых проектов.</p>'}</div>
+<div class="c"><b>Сертификаты и достижения</b>${done.length?done.map(a=>`<p>🎓 Сертификат: «${pr(a.pid).t}», ${pr(a.pid).c}</p>`).join('')+(done.length>=3?'<p>🏅 Три выполненных проекта</p>':'<p>🏅 Первый проект выполнен</p>'):'<p class="mu">Появятся после завершения проектов.</p>'}</div>
+<div class="c"><b>Отзывы работодателей</b>${done.length?done.map(a=>`<p>«${a.cm}» <span class="mu">— ${pr(a.pid).c}</span></p>`).join(''):'<p class="mu">Пока нет отзывов.</p>'}</div>
+<button class="btn noprint" onclick="pdf()">Скачать портфолио в PDF</button>`}
+const p=DB.prof;return nav+`<div class="c"><b>Профиль</b><br><br><label>Имя и фамилия<input id="p_name" value="${p.name}"></label><label>Университет<input id="p_uni" value="${p.uni}"></label><label>Специальность<input id="p_major" value="${p.major}"></label><label>Курс<input id="p_course" value="${p.course}"></label><label>Фото профиля<input type="file" id="ph" accept="image/*" onchange="photo(this)"></label><button class="btn" onclick="saveProf()">Сохранить</button> <button class="btn g" onclick="resetAll()">Сбросить демо-данные</button></div>`}
+function resetAll(){DB=seed();ens();S.view='land';save();S.done=false;S.res=null;S.ans=[];S.started=false;toast('Демо-данные сброшены');draw()}
+function setApp(id,st){const a=DB.apps.find(a=>a.id===id);a.st=st;save();toast(st==='active'?'Студент принят в проект':'Отклик отклонён');draw()}
+function fin(id){const a=DB.apps.find(a=>a.id===id);a.st='done';a.gr=+$('#g'+id).value;a.cm=E($('#m'+id).value.trim()||'Без комментария');a.sk=pr(a.pid).sk;save();toast('Проект завершён, навыки подтверждены');draw()}
+function addT(){const t=$('#et').value.trim(),c=$('#ec').value.trim(),d=$('#ed').value.trim(),sk=$('#es').value.split(',').map(x=>E(x.trim())).filter(Boolean),days=+$('#edd').value;
+if(!t||!c||!d||!sk.length||!(days>0)){toast('Заполните все поля формы');return}
+DB.pr.unshift(mk(Date.now(),E(c),E(t),$('#ecat').value,E(d),sk,days,$('#ety').value,Math.min(20,days*2)));save();toast('Проект опубликован');S.sec.employer='my';draw()}
+function employer(){const sec=S.sec.employer,nav=chips([['home','Главная'],['my','Мои проекты'],['add','Добавить проект'],['students','Студенты'],['apps','Отклики'],['set','Настройки']],'employer');
+if(S.cand)return nav+portfolio(S.cand);if(sec==='students')return nav+studs();if(sec==='set')return nav+empSet();
+if(sec==='home')return nav+`<div class="g3"><div class="c st"><b>${DB.pr.length}</b><span class="mu">проектов</span></div><div class="c st"><b>${DB.apps.length}</b><span class="mu">откликов</span></div><div class="c st"><b>${DB.apps.filter(a=>a.st==='done').length}</b><span class="mu">завершено</span></div></div><div class="c"><b>На проверке</b>${DB.apps.filter(a=>a.st==='active'&&a.work).map(a=>`<p>${a.who}: «${pr(a.pid).t}»</p>`).join('')||'<p class="mu">Нет работ на проверке.</p>'}</div>`;
+if(sec==='my')return nav+`<div class="c"><b>Мои проекты</b>${DB.pr.map(t=>`<div class="row" style="padding:10px 0;border-top:1px solid var(--bd)"><div><b>${t.t}</b><div class="mu">${t.c} · ${t.cat} · ${t.days} дн.</div></div><span class="tag">Откликов: ${DB.apps.filter(a=>a.pid===t.id).length}</span></div>`).join('')}</div>`;
+if(sec==='add')return nav+`<div class="c"><h3 style="margin-top:0">Новый проект</h3><label>Название<input id="et"></label><label>Компания<input id="ec" value="${DB.emp.company}"></label><label>Категория<select id="ecat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label><label>Описание<textarea id="ed" rows="3"></textarea></label><label>Навыки (через запятую)<input id="es" placeholder="Excel, SMM"></label><label>Срок, дней<input id="edd" type="number" min="1" value="5"></label><label>Условия<select id="ety"><option>Учебное</option><option>Оплачиваемое</option><option>Неоплачиваемое</option></select></label><button class="btn" onclick="addT()">Опубликовать проект</button></div>`;
+return nav+`<div class="c"><b>Отклики студентов</b>${DB.apps.map(a=>{const t=pr(a.pid);let x='';
+if(a.st==='pending')x=`<button class="btn" onclick="setApp(${a.id},'active')">Принять</button> <button class="btn g" onclick="setApp(${a.id},'rej')">Отклонить</button>`;
+else if(a.st==='active')x=a.work?`<p class="ok">Работа: ${a.work} ${a.data?`<a href="${a.data}" download="${a.work}">Скачать</a>`:a.big?'<span class="mu">(файл больше 1 МБ, не сохранён)</span>':'<span class="mu">(демо-файл)</span>'}</p><select id="g${a.id}"><option>5</option><option>4</option><option>3</option><option>2</option></select><input id="m${a.id}" placeholder="Отзыв о работе"><button class="btn" onclick="fin(${a.id})">Подтвердить навыки и завершить</button>`:'<p class="mu">Ждём загрузки работы студентом.</p>';
+else if(a.st==='done')x=`<p class="ok">Завершено, оценка ${a.gr}/5. «${a.cm}»</p>${tg(a.sk)}`;else x='<span class="tag">Отклонено</span>';
+return `<div style="padding:12px 0;border-top:1px solid var(--bd)"><div class="row"><span><b>${a.who}</b> <span class="mu">→ ${t.t}</span></span><button class="btn g" onclick="cd(${a.id})">Портфолио</button></div><div style="margin-top:6px">${x}</div></div>`}).join('')||'<p class="mu">Откликов пока нет.</p>'}</div>`}
+function university(){const sec=S.sec.university,nav=chips([['home','Главная'],['students','Студенты'],['skills','Навыки'],['projects','Проекты'],['report','Отчёты']],'university'),
+done=DB.apps.filter(a=>a.st==='done'),names=[...new Set(DB.apps.map(a=>a.who))],sk={Excel:18,Figma:12,SMM:10,HTML:9,Коммуникация:8};
+done.forEach(a=>a.sk.forEach(s=>sk[s]=(sk[s]||0)+1));const sks=Object.entries(sk).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=sks[0][1];
+const dem=CATS.map(c=>[c,DB.pr.filter(t=>t.cat===c).length]).sort((a,b)=>b[1]-a[1]);
+const bars=l=>l.map(([k,v])=>`<div class="pb" style="grid-template-columns:130px 1fr 34px"><span>${k}</span><div class="bar"><i style="width:${v/(l[0][1]||1)*100}%"></i></div><span>${v}</span></div>`).join('');
+const st={n:120+names.length,d:34+done.length,e:50+new Set(done.map(a=>a.who)).size};
+if(sec==='students')return nav+`<div class="c"><b>Студенты платформы</b>${names.map(n=>`<div class="row" style="padding:10px 0;border-top:1px solid var(--bd)"><span>${n}</span><span class="tag">Завершено: ${done.filter(a=>a.who===n).length}</span></div>`).join('')}<p class="mu">Всего в демо-данных: ${st.n} студентов.</p></div>`;
+if(sec==='skills')return nav+`<div class="c"><b>Самые распространённые навыки</b><br><br>${bars(sks)}</div>`;
+if(sec==='projects')return nav+`<div class="c"><b>Проекты компаний</b>${DB.pr.map(t=>`<div class="row" style="padding:10px 0;border-top:1px solid var(--bd)"><div><b>${t.t}</b><div class="mu">${t.c} · ${t.cat}</div></div><span class="tag">Завершено: ${done.filter(a=>a.pid===t.id).length}</span></div>`).join('')}</div>`;
+if(sec==='report')return nav+`<div class="c"><b>Отчёт по практике</b><p>Зарегистрировано студентов: ${st.n}. Завершено проектов: ${st.d}. Студентов с подтверждённым опытом: ${st.e}.</p><p>Самое востребованное направление: ${dem[0][0]}. Самый частый навык: ${sks[0][0]}.</p><p class="mu">Часть чисел демонстрационная, остальные считаются по действиям на платформе.</p><button class="btn noprint" onclick="pdf()">Скачать отчёт в PDF</button></div>`;
+return nav+`<div class="g3" style="margin-bottom:12px"><div class="c st"><b>${st.n}</b><span class="mu">студентов</span></div><div class="c st"><b>${st.d}</b><span class="mu">проектов завершено</span></div><div class="c st"><b>${st.e}</b><span class="mu">с подтверждённым опытом</span></div></div><div class="c"><b>Востребованные направления у работодателей</b><br><br>${bars(dem)}</div><p class="mu">Часть данных демонстрационная.</p>`}
+
+const RN={student:'Студент',employer:'Работодатель',university:'Университет'};
+const META={'Алия К.':['Экономический университет','Экономика','3 курс'],'Тимур Р.':['Технический университет','IT','2 курс'],'Дина С.':['Институт дизайна','Дизайн','4 курс']};
+const hh=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+function ens(){DB.users=DB.users||[];DB.emp=DB.emp||{company:'Моя компания',rep:'Представитель',email:'',field:'IT'};DB.uni=DB.uni||{name:'Ташкентский университет',contact:'',email:''};DB.cur=DB.cur||null}
+ens();if(DB.cur){S.view='app';S.tab=DB.cur.role}
+const logo='<b style="font-size:20px;cursor:pointer" onclick="S.view=\'land\';draw()">FIRST<span style="color:var(--ac)">STEP</span></b>';
+function sc(id){if(S.view!=='land'){S.view='land';draw()}setTimeout(()=>{const e=$('#'+id);e?e.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0)},60)}
+const toReg=()=>{S.view='auth';S.am='reg';draw()};
+function needLogin(){toast('Войдите или зарегистрируйтесь, чтобы открыть проект и откликнуться');S.view='auth';S.am='in';draw()}
+function setCur(role){DB.cur={role};S.tab=role;S.view='app';save();draw()}
+function demo(role){setCur(role)}
+function logout(){DB.cur=null;S.view='land';save();draw()}
+function login(){const e=($('#l_email').value||'').trim().toLowerCase(),p=$('#l_pw').value;if(!e||!p){toast('Введите почту и пароль');return}
+const u=DB.users.find(u=>u.email===e&&u.h===hh(p));if(!u){toast('Неверная почта или пароль');return}setCur(u.role)}
+function register(){const r=S.rr,v=id=>($('#'+id)||{value:''}).value.trim(),email=v('r_email'),pw=v('r_pw');
+const need={student:['r_name','r_uni','r_major','r_course'],employer:['r_comp','r_rep','r_field'],university:['r_un','r_cont']}[r];
+if(need.some(id=>!v(id))||!email||!pw){toast('Заполните все обязательные поля');return}
+if(!/^\S+@\S+\.\S+$/.test(email)){toast('Введите корректный адрес почты');return}
+if(pw.length<6){toast('Пароль должен быть не короче 6 символов');return}
+if(DB.users.some(u=>u.email===email.toLowerCase())){toast('Этот адрес уже зарегистрирован');return}
+DB.users.push({email:email.toLowerCase(),h:hh(pw),role:r});
+if(r==='student'){DB.apps=DB.apps.filter(a=>!a.me);DB.prof={name:E(v('r_name')),uni:E(v('r_uni')),major:E(v('r_major')),course:E(v('r_course')),skills:v('r_sk').split(',').map(x=>E(x.trim())).filter(Boolean)}}
+if(r==='employer')DB.emp={company:E(v('r_comp')),rep:E(v('r_rep')),email:E(email),field:E(v('r_field'))};
+if(r==='university')DB.uni={name:E(v('r_un')),contact:E(v('r_cont')),email:E(email)};
+toast('Регистрация прошла успешно');setCur(r)}
+function nav(){const l=[['Главная',"S.view='land';draw()"],['Как это работает',"sc('how')"],['Проекты',"sc('prj')"],['Для компаний',"sc('biz')"],[DB.cur?'Личный кабинет':'Войти',DB.cur?"S.view='app';draw()":"S.view='auth';S.am='in';draw()"]];
+return `<div class="c noprint" style="padding:12px 16px"><div class="row">${logo}<button class="btn" onclick="toReg()">Начать сейчас</button></div><div class="chips" style="margin:10px 0 0">${l.map(([t,f])=>`<button class="chip" onclick="${f}">${t}</button>`).join('')}</div></div>`}
+function landing(){const pv=DB.pr.slice(0,3);
+return `<div class="c" style="padding:28px 20px"><h2 style="font-size:30px;margin:0 0 10px">Твой первый опыт начинается здесь.</h2><p>Получай практический опыт, работай над реальными проектами компаний, развивай навыки и создавай профессиональное портфолио ещё во время учёбы.</p><button class="btn" onclick="sc('prj')">Найти проект</button> <button class="btn g" onclick="sc('how')">Как это работает</button></div>
+<div class="gr">${[['🎯','Реальные задачи','Проекты от настоящих компаний вместо учебных примеров'],['🛂','Skill Passport','Навыки подтверждаются работодателем после проверки работы'],['🕒','Под ваш график','Микро-задания на 2–10 часов, подходящие под расписание'],['📈','Видимый результат','Портфолио, отзывы и сертификаты ещё до диплома']].map(([e,t,d])=>`<div class="c"><div style="font-size:26px">${e}</div><b>${t}</b><div class="mu">${d}</div></div>`).join('')}</div>
+<div class="g3" style="margin:12px 0"><div class="c st"><b>120+</b><span class="mu">студентов</span></div><div class="c st"><b>34</b><span class="mu">проекта</span></div><div class="c st"><b>18</b><span class="mu">компаний</span></div></div><p class="mu">Демонстрационные значения, это пример.</p>
+<div class="c" id="how"><h3 style="margin-top:0">Как это работает</h3><ol><li><b>Студент</b> проходит тест, получает направление и выбирает проект.</li><li><b>Работодатель</b> принимает отклик, проверяет работу, оценивает её и подтверждает навыки.</li><li><b>Университет</b> видит статистику и засчитывает практику.</li></ol></div>
+<div class="c" id="prj"><h3 style="margin-top:0">Проекты</h3>${pv.map(t=>`<div style="padding:12px 0;border-top:1px solid var(--bd)"><div class="row"><b>${t.t}</b><span class="tag">${t.cat}</span></div><div class="mu">${t.c} · ${t.days} дн. · ${t.ty}</div><button class="btn g" onclick="needLogin()">Подробнее</button></div>`).join('')}</div>
+<div class="c" id="biz"><h3 style="margin-top:0">Для компаний</h3><p>Публикуйте короткие задания, находите мотивированных студентов и проверяйте их навыки на реальной задаче без найма на полгода.</p><button class="btn" onclick="S.rr='employer';toReg()">Опубликовать проект</button></div>`}
+const fld=(id,l,t='text',ph='')=>`<label>${l}<input id="${id}" type="${t}" placeholder="${ph}"></label>`;
+function auth(){const reg=S.am==='reg';let b;
+if(!reg)b=`<b>Демо-аккаунты</b><div class="mu" style="margin:4px 0 8px">Быстрый вход с готовыми данными</div><button class="btn" onclick="demo('student')">Войти как студент</button> <button class="btn" onclick="demo('employer')">Войти как работодатель</button> <button class="btn" onclick="demo('university')">Войти как университет</button><hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><b>Вход по почте</b>${fld('l_email','Электронная почта','email')}${fld('l_pw','Пароль','password')}<button class="btn" onclick="login()">Войти</button>`;
+else{const f={student:fld('r_name','Имя и фамилия')+fld('r_email','Электронная почта','email')+fld('r_uni','Университет')+fld('r_major','Специальность')+fld('r_course','Курс обучения')+fld('r_sk','Навыки (через запятую)','text','Excel, Figma'),
+employer:fld('r_comp','Название компании')+fld('r_rep','Имя представителя')+fld('r_email','Электронная почта','email')+fld('r_field','Сфера деятельности'),
+university:fld('r_un','Название университета')+fld('r_cont','Контактное лицо')+fld('r_email','Электронная почта','email')}[S.rr];
+b=`<b>Выберите роль</b><div class="chips" style="margin-top:8px">${Object.keys(RN).map(r=>`<button class="chip ${S.rr===r?'on':''}" onclick="S.rr='${r}';draw()">${RN[r]}</button>`).join('')}</div>${f}${fld('r_pw','Пароль (не короче 6 символов)','password')}<button class="btn" onclick="register()">Зарегистрироваться</button>`}
+return `<div class="c"><div class="chips"><button class="chip ${!reg?'on':''}" onclick="S.am='in';draw()">Вход</button><button class="chip ${reg?'on':''}" onclick="S.am='reg';draw()">Регистрация</button></div>${b}</div>`}
+function hdr(){const r=DB.cur.role,n=r==='student'?DB.prof.name:r==='employer'?DB.emp.company:DB.uni.name;
+return `<div class="c row noprint" style="padding:12px 16px">${logo}<span class="mu">${RN[r]} · ${n}</span><button class="btn g" onclick="logout()">Выйти</button></div>`}
+function cd(id){S.cand=DB.apps.find(a=>a.id===id).who;draw()}
+function portfolio(who){const ap=DB.apps.filter(a=>a.who===who),done=ap.filter(a=>a.st==='done'),isMe=ap.some(a=>a.me),i=isMe?[DB.prof.uni,DB.prof.major,DB.prof.course]:(META[who]||['—','—','—']),sk=[...new Set(done.flatMap(a=>a.sk||[]))];
+return `<div class="c"><button class="btn g" onclick="S.cand=0;draw()">Назад</button><h2>${who}</h2><div class="mu">${i.join(' · ')}</div><p><b>Подтверждённые навыки</b></p>${tg(sk)||'<span class="mu">Пока нет подтверждённых навыков</span>'}<p><b>Завершённые проекты</b></p>${done.map(a=>`<p>📁 ${pr(a.pid).t} · оценка ${a.gr}/5<br><span class="mu">«${a.cm}»</span></p>`).join('')||'<span class="mu">Нет завершённых проектов</span>'}<p><b>Отклики</b></p>${ap.map(a=>`<p class="mu">${pr(a.pid).t}</p>`).join('')}</div>`}
+function studs(){const names=[...new Set(DB.apps.map(a=>a.who))];return `<div class="c"><b>Студенты</b>${names.map(n=>{const ap=DB.apps.filter(a=>a.who===n);const sk=[...new Set(ap.filter(a=>a.st==='done').flatMap(a=>a.sk))];return `<div style="padding:12px 0;border-top:1px solid var(--bd)"><div class="row"><b>${n}</b><button class="btn g" onclick="cd(${ap[0].id})">Портфолио</button></div><div style="margin-top:6px">${tg(sk)||'<span class="mu">Навыки пока не подтверждены</span>'}</div></div>`}).join('')||'<p class="mu">Пока нет студентов.</p>'}</div>`}
+function empSet(){const e=DB.emp;return `<div class="c"><b>Профиль компании</b><br><br><label>Название компании<input id="e_company" value="${e.company}"></label><label>Представитель<input id="e_rep" value="${e.rep}"></label><label>Электронная почта<input id="e_email" value="${e.email}"></label><label>Сфера деятельности<input id="e_field" value="${e.field}"></label><button class="btn" onclick="saveEmp()">Сохранить</button></div>`}
+function saveEmp(){['company','rep','email','field'].forEach(k=>{const v=$('#e_'+k).value.trim();if(v)DB.emp[k]=E(v)});save();toast('Настройки сохранены');draw()}
+function photo(i){const f=i.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Выберите изображение');return}
+const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);DB.prof.photo=c.toDataURL('image/jpeg',.8);save();toast('Фото обновлено');draw()};im.onerror=()=>toast('Не удалось открыть изображение');im.src=r.result};r.readAsDataURL(f)}
+function up(id){const f=$('#f'+id).files[0];if(!f){toast('Сначала выберите файл');return}
+const a=DB.apps.find(x=>x.id===id),done=d=>{a.work=E(f.name);a.data=d;a.big=!d;save();toast(d?'Работа загружена и отправлена на проверку':'Имя файла сохранено, сам файл больше 1 МБ и в демо не хранится');draw()};
+if(f.size>1048576){done('');return}const r=new FileReader();r.onload=()=>done(r.result);r.onerror=()=>toast('Не удалось прочитать файл');r.readAsDataURL(f)}
+function draw(){const v=S.view,k=[v,S.tab,S.sec[S.tab],S.open,S.cand,S.i,S.done,S.started,S.am,S.rr].join('|'),a=$('#app');
+a.innerHTML=v==='land'?nav()+landing():v==='auth'?nav()+auth():hdr()+(S.tab==='student'?student():S.tab==='employer'?employer():university());
+if(k!==draw.k){draw.k=k;a.classList.remove('in');void a.offsetWidth;a.classList.add('in');window.scrollTo(0,0)}else a.classList.remove('in')}
+draw();
+const AU={ctx:null,on:{load:false,main:false},nx:{load:0,main:0},n:{load:0,main:0},mainOn:true,tm:null,
+CH:{load:[[220,261.6,329.6],[174.6,220,261.6],[130.8,196,261.6],[196,246.9,293.7]],main:[[261.6,329.6,392],[196,246.9,293.7],[220,261.6,329.6],[174.6,220,261.6]]},
+init(){if(this.ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+const c=this.ctx=new C(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;lp.connect(c.destination);
+this.gl=c.createGain();this.gm=c.createGain();this.gl.gain.value=0;this.gm.gain.value=0;this.gl.connect(lp);this.gm.connect(lp);this.gs=c.createGain();this.gs.connect(lp);this.gk=c.createGain();this.gk.connect(c.destination);
+this.tm=setInterval(()=>this.tick(),250);return true},
+note(f,t,d,v,dest,type,a){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;
+g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+(a||Math.min(.7,d/3)));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.1)},
+play(k,t){const L=k==='load',i=this.n[k],len=L?4:8,ch=this.CH[k][Math.floor(i/len)%4],s=i%len,d=L?this.gl:this.gm;
+if(s===0)ch.forEach(f=>{this.note(f/(L?2:1),t,L?5.5:4.6,L?.08:.06,d,'sine');this.note(f*(L?1:.5),t,L?5.5:4.6,.03,d,'triangle')});
+if(L){if(Math.random()<.7){const f=ch[Math.floor(Math.random()*3)]*(Math.random()<.5?2:4);this.note(f,t,2.2,.035,d,'sine')}}
+else{const f=ch[[0,1,2,1,2,1,0,1][s]]*2;this.note(f,t,1.5,.05,d,'triangle')}},
+tick(){const c=this.ctx;if(!c||c.state!=='running')return;['load','main'].forEach(k=>{if(!this.on[k])return;
+if(this.nx[k]<c.currentTime)this.nx[k]=c.currentTime+.05;
+while(this.nx[k]<c.currentTime+1.2){this.play(k,this.nx[k]);this.nx[k]+=k==='load'?1:.5;this.n[k]++}})},
+wake(){if(this.init()&&this.ctx.state!=='running')this.ctx.resume()},
+startLoad(){if(!this.init())return;this.wake();if(!this.on.load){this.on.load=true;this.gl.gain.setTargetAtTime(1,this.ctx.currentTime,.8)}},
+toMain(){if(!this.init())return;this.wake();const c=this.ctx;this.on.main=true;this.gl.gain.setTargetAtTime(0,c.currentTime,.7);
+this.gm.gain.setTargetAtTime(this.mainOn?1:0,c.currentTime,.8);setTimeout(()=>{this.on.load=false},4000)},
+step(i){const c=this.ctx;if(!c||c.state!=='running')return;const t=c.currentTime+.02,f=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784][i]||784;
+this.note(f,t,1.8,.2,this.gs,'sine',.01);this.note(f*2,t,1,.06,this.gs,'triangle',.01);this.note(f/2,t,1.2,.05,this.gs,'sine',.02)},
+fin(){const c=this.ctx;if(!c||c.state!=='running')return;[261.6,329.6,392,523.3,659.3,784].forEach((f,k)=>this.note(f,c.currentTime+.1+k*.09,3.2,.12,this.gs,'sine',.02))},
+click(k){const c=this.ctx;if(!c)return;if(c.state!=='running'){c.resume().then(()=>{if(c.state==='running')this.click(k)}).catch(()=>{});return}
+const t=c.currentTime,p={btn:[520,820,.09],tick:[640,720,.05],bad:[240,150,.12]}[k],o=c.createOscillator(),g=c.createGain();
+o.type=k==='bad'?'triangle':'sine';o.frequency.setValueAtTime(p[0],t);o.frequency.exponentialRampToValueAtTime(p[1],t+p[2]*.8);
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+p[2]+.04);
+o.connect(g);g.connect(this.gk);o.start(t);o.stop(t+p[2]+.08)},
+setMain(v){this.mainOn=v;if(this.ctx&&this.on.main)this.gm.gain.setTargetAtTime(v?1:0,this.ctx.currentTime,.3)}};
+try{if(localStorage.getItem('fs_main')==='0')AU.mainOn=false}catch(e){}
+function mtLabel(){$('#mt').textContent=AU.mainOn?'Музыка: включена':'Музыка: выключена';$('#mt').setAttribute('aria-checked',AU.mainOn)}
+mtLabel();
+$('#mt').onclick=()=>{AU.setMain(!AU.mainOn);try{localStorage.setItem('fs_main',AU.mainOn?'1':'0')}catch(e){}mtLabel()};
+$('#gear').onclick=()=>$('#sp').classList.toggle('on');$('#sc').onclick=()=>$('#sp').classList.remove('on');
+// капли
+(function(){const g=$('#goo');const n=(navigator.hardwareConcurrency||4)<=4?4:6;for(let i=0;i<n;i++){const d=document.createElement('div'),w=26+Math.random()*44;d.className='dr';
+d.style.cssText=`left:${6+i*(88/n)+Math.random()*5}%;width:${w}px;height:${w}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s`;g.appendChild(d)}})();
+// загрузка
+(function(){let p=0;const lp=$('#lp'),go=$('#lgo'),lt=$('#lt'),tr=$('#tr'),N=9,msg=['Загрузка…','Подбираем задачи…','Готовим тест…'];
+for(let i=0;i<N;i++)tr.appendChild(document.createElement('i'));const st=tr.children;
+const first=()=>AU.startLoad();['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,first,{once:true}));
+try{AU.startLoad()}catch(e){}
+const iv=setInterval(()=>{p=Math.min(100,p+3+Math.random()*6);lp.textContent=Math.round(p)+'%';
+let k=0;for(let i=0;i<N;i++)if(p>=(i+1)*100/N-1&&!st[i].classList.contains('on')){st[i].classList.add('on');const j=i;setTimeout(()=>AU.step(j),k++*110)}
+lt.textContent=p<100?msg[Math.min(2,Math.floor(p/34))]:'Всё готово';
+if(p>=100){clearInterval(iv);go.classList.add('on');setTimeout(()=>AU.fin(),700)}},300);
+go.onclick=()=>{AU.toMain();$('#ld').classList.add('out');setTimeout(()=>$('#ld').remove(),1000)}})();
+document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;document.hidden?AU.ctx.suspend():AU.ctx.resume()});
+function ripple(b,e){const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height)*1.6;
+s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,.chip,.opt,a[href]');if(!b)return;AU.wake();
+AU.click(b.disabled?'bad':b.classList.contains('btn')?'btn':'tick');
+if(b.classList.contains('btn')||b.classList.contains('chip')||b.classList.contains('opt'))ripple(b,e)},{passive:true});
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('hid',document.hidden));
+</script>
+</body>
+</html>
