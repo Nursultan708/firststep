@@ -29,7 +29,7 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0 10px;border:1px solid
 :root{--w1:#7fb5ff;--w2:#a78bfa}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--w1:#2b4fd8;--w2:#6d33c9}}
 body{background:linear-gradient(180deg,var(--bg),var(--ac2));min-height:100vh}
-.c{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.c{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .w{position:relative;z-index:2}
 .liq{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .goo{position:absolute;inset:0;filter:url(#goo);opacity:.55}
@@ -69,15 +69,40 @@ body{background:linear-gradient(180deg,var(--bg),var(--ac2));min-height:100vh}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--tx);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:70;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media print{.liq,#ld,#gear,#sp,.tabs,.chips,.noprint,h1,.sub,#toast{display:none!important}body{background:#fff;color:#000}.c{background:#fff;backdrop-filter:none}}
 .w>h1,.w>.sub,#tabs{display:none}img.av{object-fit:cover}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.gr .c{margin:0}
+.btn,.chip,.opt{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s,color .25s,filter .2s}
+.btn{background:linear-gradient(135deg,var(--ac) 0%,#9b6bff 55%,#22d3ee 130%);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:inherit;font-weight:700;letter-spacing:.01em;cursor:pointer;box-shadow:0 8px 20px -8px var(--ac),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px var(--ac),inset 0 1px 0 rgba(255,255,255,.4);filter:saturate(1.15)}
+.btn:active{transform:translateY(0) scale(.95);box-shadow:0 3px 10px -4px var(--ac)}
+.btn.g{background:transparent;color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.btn.g:hover{background:var(--ac2)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;filter:none}
+.btn.g:disabled{box-shadow:inset 0 0 0 1.5px var(--ac)}
+.chip:hover{transform:translateY(-1px);border-color:var(--ac)}.chip:active{transform:scale(.94)}
+.chip.on{background:linear-gradient(135deg,var(--ac),#9b6bff);box-shadow:0 6px 14px -6px var(--ac)}
+.opt{border-radius:16px;border-width:1.5px;padding:14px 44px 14px 16px}.opt:hover{transform:translateX(4px);border-color:var(--ac)}.opt:active{transform:scale(.98)}
+.opt.on{background:linear-gradient(135deg,var(--ac2),transparent);border-color:var(--ac);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.opt.on:after{content:"✓";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ac);font-weight:800}
+@keyframes pop{50%{transform:scale(1.025)}}
+#gear{transition:transform .25s}#gear:hover{transform:rotate(60deg)}#gear:active{transform:scale(.88)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.3;pointer-events:none;transform:scale(0);animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+#app.in>*{animation:pin .5s cubic-bezier(.2,.8,.2,1) both}
+#app.in>:nth-child(2){animation-delay:.05s}#app.in>:nth-child(3){animation-delay:.1s}#app.in>:nth-child(4){animation-delay:.15s}#app.in>:nth-child(n+5){animation-delay:.2s}
+@keyframes pin{from{opacity:0;transform:translateY(16px) scale(.985)}}
+#app.in .bar i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.c{transition:box-shadow .25s,border-color .25s}.c:hover{border-color:var(--ac)}
+.dr,.wv{will-change:transform}body.hid .liq *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#app.in>*,#app.in .bar i,.rip,.opt.on{animation:none}.btn,.chip,.opt{transition:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
+<svg width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
 <div class="liq" aria-hidden="true"><div class="goo" id="goo"><div class="gtop"></div></div><div class="wv"></div><div class="wv b"></div></div>
 <div id="ld"><div class="ab a1"></div><div class="ab a2"></div><h1 class="lt2" aria-label="FIRSTSTEP"><span style="--i:0">F</span><span style="--i:1">I</span><span style="--i:2">R</span><span style="--i:3">S</span><span style="--i:4">T</span><span class="s2" style="--i:5">S</span><span class="s2" style="--i:6">T</span><span class="s2" style="--i:7">E</span><span class="s2" style="--i:8">P</span></h1><div class="sb2">Первый шаг к опыту</div><div class="trail" id="tr"></div><div class="pc" id="lp">0%</div><div style="color:#c7d2fe;min-height:24px" id="lt">Загрузка…</div><button class="btn" id="lgo">Войти</button></div>
 <div id="toast" role="status"></div>
 <button id="gear" aria-label="Настройки" title="Настройки">⚙️</button>
-<div id="sp" class="c"><b>Настройки</b><p class="mu" style="margin:8px 0">Звук главного экрана</p><button class="btn g" id="mt" role="switch" style="width:100%"></button><div style="height:8px"></div><button class="btn" id="sc" style="width:100%">Закрыть</button></div>
+<div id="sp" class="c"><b>Настройки</b><p class="mu" style="margin:8px 0">Звук главного экрана</p><button class="btn g" id="mt" role="switch" style="width:100%"></button><div style="height:8px"></div><p class="mu" style="margin:10px 0">Звуки нажатий отключить нельзя.</p><button class="btn" id="sc" style="width:100%">Закрыть</button></div>
 <div class="w">
 <h1>FIRST<span>STEP</span></h1>
 <p class="sub">Первый шаг к опыту: реальные микро-задачи вместо «требуется опыт 2 года».</p>
@@ -290,13 +315,15 @@ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const
 function up(id){const f=$('#f'+id).files[0];if(!f){toast('Сначала выберите файл');return}
 const a=DB.apps.find(x=>x.id===id),done=d=>{a.work=E(f.name);a.data=d;a.big=!d;save();toast(d?'Работа загружена и отправлена на проверку':'Имя файла сохранено, сам файл больше 1 МБ и в демо не хранится');draw()};
 if(f.size>1048576){done('');return}const r=new FileReader();r.onload=()=>done(r.result);r.onerror=()=>toast('Не удалось прочитать файл');r.readAsDataURL(f)}
-function draw(){const v=S.view;$('#app').innerHTML=v==='land'?nav()+landing():v==='auth'?nav()+auth():hdr()+(S.tab==='student'?student():S.tab==='employer'?employer():university());window.scrollTo(0,0)}
+function draw(){const v=S.view,k=[v,S.tab,S.sec[S.tab],S.open,S.cand,S.i,S.done,S.started,S.am,S.rr].join('|'),a=$('#app');
+a.innerHTML=v==='land'?nav()+landing():v==='auth'?nav()+auth():hdr()+(S.tab==='student'?student():S.tab==='employer'?employer():university());
+if(k!==draw.k){draw.k=k;a.classList.remove('in');void a.offsetWidth;a.classList.add('in');window.scrollTo(0,0)}else a.classList.remove('in')}
 draw();
 const AU={ctx:null,on:{load:false,main:false},nx:{load:0,main:0},n:{load:0,main:0},mainOn:true,tm:null,
 CH:{load:[[220,261.6,329.6],[174.6,220,261.6],[130.8,196,261.6],[196,246.9,293.7]],main:[[261.6,329.6,392],[196,246.9,293.7],[220,261.6,329.6],[174.6,220,261.6]]},
 init(){if(this.ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
 const c=this.ctx=new C(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;lp.connect(c.destination);
-this.gl=c.createGain();this.gm=c.createGain();this.gl.gain.value=0;this.gm.gain.value=0;this.gl.connect(lp);this.gm.connect(lp);this.gs=c.createGain();this.gs.connect(lp);
+this.gl=c.createGain();this.gm=c.createGain();this.gl.gain.value=0;this.gm.gain.value=0;this.gl.connect(lp);this.gm.connect(lp);this.gs=c.createGain();this.gs.connect(lp);this.gk=c.createGain();this.gk.connect(c.destination);
 this.tm=setInterval(()=>this.tick(),250);return true},
 note(f,t,d,v,dest,type,a){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;
 g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+(a||Math.min(.7,d/3)));g.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -315,6 +342,11 @@ this.gm.gain.setTargetAtTime(this.mainOn?1:0,c.currentTime,.8);setTimeout(()=>{t
 step(i){const c=this.ctx;if(!c||c.state!=='running')return;const t=c.currentTime+.02,f=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784][i]||784;
 this.note(f,t,1.8,.2,this.gs,'sine',.01);this.note(f*2,t,1,.06,this.gs,'triangle',.01);this.note(f/2,t,1.2,.05,this.gs,'sine',.02)},
 fin(){const c=this.ctx;if(!c||c.state!=='running')return;[261.6,329.6,392,523.3,659.3,784].forEach((f,k)=>this.note(f,c.currentTime+.1+k*.09,3.2,.12,this.gs,'sine',.02))},
+click(k){const c=this.ctx;if(!c)return;if(c.state!=='running'){c.resume().then(()=>{if(c.state==='running')this.click(k)}).catch(()=>{});return}
+const t=c.currentTime,p={btn:[520,820,.09],tick:[640,720,.05],bad:[240,150,.12]}[k],o=c.createOscillator(),g=c.createGain();
+o.type=k==='bad'?'triangle':'sine';o.frequency.setValueAtTime(p[0],t);o.frequency.exponentialRampToValueAtTime(p[1],t+p[2]*.8);
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+p[2]+.04);
+o.connect(g);g.connect(this.gk);o.start(t);o.stop(t+p[2]+.08)},
 setMain(v){this.mainOn=v;if(this.ctx&&this.on.main)this.gm.gain.setTargetAtTime(v?1:0,this.ctx.currentTime,.3)}};
 try{if(localStorage.getItem('fs_main')==='0')AU.mainOn=false}catch(e){}
 function mtLabel(){$('#mt').textContent=AU.mainOn?'Музыка: включена':'Музыка: выключена';$('#mt').setAttribute('aria-checked',AU.mainOn)}
@@ -322,8 +354,8 @@ mtLabel();
 $('#mt').onclick=()=>{AU.setMain(!AU.mainOn);try{localStorage.setItem('fs_main',AU.mainOn?'1':'0')}catch(e){}mtLabel()};
 $('#gear').onclick=()=>$('#sp').classList.toggle('on');$('#sc').onclick=()=>$('#sp').classList.remove('on');
 // капли
-(function(){const g=$('#goo');for(let i=0;i<9;i++){const d=document.createElement('div'),w=26+Math.random()*44;d.className='dr';
-d.style.cssText=`left:${6+i*10.5+Math.random()*4}%;width:${w}px;height:${w}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s`;g.appendChild(d)}})();
+(function(){const g=$('#goo');const n=(navigator.hardwareConcurrency||4)<=4?4:6;for(let i=0;i<n;i++){const d=document.createElement('div'),w=26+Math.random()*44;d.className='dr';
+d.style.cssText=`left:${6+i*(88/n)+Math.random()*5}%;width:${w}px;height:${w}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s`;g.appendChild(d)}})();
 // загрузка
 (function(){let p=0;const lp=$('#lp'),go=$('#lgo'),lt=$('#lt'),tr=$('#tr'),N=9,msg=['Загрузка…','Подбираем задачи…','Готовим тест…'];
 for(let i=0;i<N;i++)tr.appendChild(document.createElement('i'));const st=tr.children;
@@ -333,8 +365,14 @@ const iv=setInterval(()=>{p=Math.min(100,p+3+Math.random()*6);lp.textContent=Mat
 let k=0;for(let i=0;i<N;i++)if(p>=(i+1)*100/N-1&&!st[i].classList.contains('on')){st[i].classList.add('on');const j=i;setTimeout(()=>AU.step(j),k++*110)}
 lt.textContent=p<100?msg[Math.min(2,Math.floor(p/34))]:'Всё готово';
 if(p>=100){clearInterval(iv);go.classList.add('on');setTimeout(()=>AU.fin(),700)}},300);
-go.onclick=()=>{AU.toMain();$('#ld').classList.add('out');setTimeout(()=>{$('#ld').style.display='none'},1000)}})();
+go.onclick=()=>{AU.toMain();$('#ld').classList.add('out');setTimeout(()=>$('#ld').remove(),1000)}})();
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;document.hidden?AU.ctx.suspend():AU.ctx.resume()});
+function ripple(b,e){const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height)*1.6;
+s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,.chip,.opt,a[href]');if(!b)return;AU.wake();
+AU.click(b.disabled?'bad':b.classList.contains('btn')?'btn':'tick');
+if(b.classList.contains('btn')||b.classList.contains('chip')||b.classList.contains('opt'))ripple(b,e)},{passive:true});
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('hid',document.hidden));
 </script>
 </body>
 </html>
