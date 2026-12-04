@@ -94,6 +94,16 @@ body{background:linear-gradient(180deg,var(--bg),var(--ac2));min-height:100vh}
 .c{transition:box-shadow .25s,border-color .25s}.c:hover{border-color:var(--ac)}
 .dr,.wv{will-change:transform}body.hid .liq *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#app.in>*,#app.in .bar i,.rip,.opt.on{animation:none}.btn,.chip,.opt{transition:none}}
+html{scroll-behavior:smooth}
+.chip{flex:0 0 auto;scroll-snap-align:start}
+.chips{scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-right:8px}.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;padding-right:0}
+#app{transition:opacity .15s ease,transform .15s ease}
+#app.out{opacity:0;transform:translateY(-8px)}
+#gear{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:14px;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+#sp{top:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px));right:14px}
+#toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media(max-width:480px){.chip{padding:8px 12px;font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -266,7 +276,7 @@ const hh=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return x.t
 function ens(){DB.users=DB.users||[];DB.emp=DB.emp||{company:'Моя компания',rep:'Представитель',email:'',field:'IT'};DB.uni=DB.uni||{name:'Ташкентский университет',contact:'',email:''};DB.cur=DB.cur||null}
 ens();if(DB.cur){S.view='app';S.tab=DB.cur.role}
 const logo='<b style="font-size:20px;cursor:pointer" onclick="S.view=\'land\';draw()">FIRST<span style="color:var(--ac)">STEP</span></b>';
-function sc(id){if(S.view!=='land'){S.view='land';draw()}setTimeout(()=>{const e=$('#'+id);e?e.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0)},60)}
+function sc(id){if(S.view!=='land'){S.view='land';draw()}setTimeout(()=>{const e=$('#'+id);e?e.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0)},340)}
 const toReg=()=>{S.view='auth';S.am='reg';draw()};
 function needLogin(){toast('Войдите или зарегистрируйтесь, чтобы открыть проект и откликнуться');S.view='auth';S.am='in';draw()}
 function setCur(role){DB.cur={role};S.tab=role;S.view='app';save();draw()}
@@ -286,7 +296,7 @@ if(r==='employer')DB.emp={company:E(v('r_comp')),rep:E(v('r_rep')),email:E(email
 if(r==='university')DB.uni={name:E(v('r_un')),contact:E(v('r_cont')),email:E(email)};
 toast('Регистрация прошла успешно');setCur(r)}
 function nav(){const l=[['Главная',"S.view='land';draw()"],['Как это работает',"sc('how')"],['Проекты',"sc('prj')"],['Для компаний',"sc('biz')"],[DB.cur?'Личный кабинет':'Войти',DB.cur?"S.view='app';draw()":"S.view='auth';S.am='in';draw()"]];
-return `<div class="c noprint" style="padding:12px 16px"><div class="row">${logo}<button class="btn" onclick="toReg()">Начать сейчас</button></div><div class="chips" style="margin:10px 0 0">${l.map(([t,f])=>`<button class="chip" onclick="${f}">${t}</button>`).join('')}</div></div>`}
+return `<div class="c noprint" style="padding:12px 16px"><div class="row">${logo}<button class="btn" onclick="toReg()">Начать сейчас</button></div><div class="chips wrap" style="margin:10px 0 0">${l.map(([t,f])=>`<button class="chip" onclick="${f}">${t}</button>`).join('')}</div></div>`}
 function landing(){const pv=DB.pr.slice(0,3);
 return `<div class="c" style="padding:28px 20px"><h2 style="font-size:30px;margin:0 0 10px">Твой первый опыт начинается здесь.</h2><p>Получай практический опыт, работай над реальными проектами компаний, развивай навыки и создавай профессиональное портфолио ещё во время учёбы.</p><button class="btn" onclick="sc('prj')">Найти проект</button> <button class="btn g" onclick="sc('how')">Как это работает</button></div>
 <div class="gr">${[['🎯','Реальные задачи','Проекты от настоящих компаний вместо учебных примеров'],['🛂','Skill Passport','Навыки подтверждаются работодателем после проверки работы'],['🕒','Под ваш график','Микро-задания на 2–10 часов, подходящие под расписание'],['📈','Видимый результат','Портфолио, отзывы и сертификаты ещё до диплома']].map(([e,t,d])=>`<div class="c"><div style="font-size:26px">${e}</div><b>${t}</b><div class="mu">${d}</div></div>`).join('')}</div>
@@ -316,8 +326,12 @@ function up(id){const f=$('#f'+id).files[0];if(!f){toast('Сначала выб�
 const a=DB.apps.find(x=>x.id===id),done=d=>{a.work=E(f.name);a.data=d;a.big=!d;save();toast(d?'Работа загружена и отправлена на проверку':'Имя файла сохранено, сам файл больше 1 МБ и в демо не хранится');draw()};
 if(f.size>1048576){done('');return}const r=new FileReader();r.onload=()=>done(r.result);r.onerror=()=>toast('Не удалось прочитать файл');r.readAsDataURL(f)}
 function draw(){const v=S.view,k=[v,S.tab,S.sec[S.tab],S.open,S.cand,S.i,S.done,S.started,S.am,S.rr].join('|'),a=$('#app');
+const go=()=>{const c0=a.querySelector('.chips'),ps=c0?c0.scrollLeft:0;
 a.innerHTML=v==='land'?nav()+landing():v==='auth'?nav()+auth():hdr()+(S.tab==='student'?student():S.tab==='employer'?employer():university());
-if(k!==draw.k){draw.k=k;a.classList.remove('in');void a.offsetWidth;a.classList.add('in');window.scrollTo(0,0)}else a.classList.remove('in')}
+if(k!==draw.k){draw.k=k;a.classList.remove('in');void a.offsetWidth;a.classList.add('in');window.scrollTo(0,0)}else a.classList.remove('in');
+const on=a.querySelector('.chips:not(.wrap) .chip.on');if(on){const p=on.parentNode;p.scrollLeft=ps;p.scrollTo({left:Math.max(0,on.offsetLeft-24),behavior:'smooth'})}};
+const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(k!==draw.k&&a.innerHTML&&!rm){clearTimeout(draw.t);a.classList.add('out');draw.t=setTimeout(()=>{a.classList.remove('out');go()},150)}else go()}
 draw();
 const AU={ctx:null,on:{load:false,main:false},nx:{load:0,main:0},n:{load:0,main:0},mainOn:true,tm:null,
 CH:{load:[[220,261.6,329.6],[174.6,220,261.6],[130.8,196,261.6],[196,246.9,293.7]],main:[[261.6,329.6,392],[196,246.9,293.7],[220,261.6,329.6],[174.6,220,261.6]]},
